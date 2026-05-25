@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: duocode-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: duocode-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY}
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_URL=redis://redis:6379
+      - ALLOWED_HOSTS=localhost 127.0.0.1 backend
+      - CORS_ALLOWED_ORIGINS=http://localhost:5173 http://localhost:3000
+      - USER1_USERNAME=${USER1_USERNAME}
+      - USER1_PASSWORD=${USER1_PASSWORD}
+      - USER2_USERNAME=${USER2_USERNAME}
+      - USER2_PASSWORD=${USER2_PASSWORD}
+    depends_on:
+      - redis
+    volumes:
+      - ./app
+      - media_files:/app/media
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+  media_files:
