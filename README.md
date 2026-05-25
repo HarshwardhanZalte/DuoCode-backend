@@ -48,26 +48,6 @@ docker compose up -d
 
 ---
 
-## 🎮 Features
-
-| Feature | Tech |
-|---------|------|
-| 🔐 JWT Authentication | DRF SimpleJWT |
-| 💬 Real-time Chat | Django Channels + WebSocket |
-| ✍️ Typing Indicator | WebSocket broadcast |
-| ✅ Message Status (sent/seen) | WebSocket |
-| 😀 Reactions / Reply / Edit / Delete / Pin / Forward | WebSocket |
-| 🖥️ Code Editor | Monaco Editor |
-| ▶️ Code Execution (Python/JS/C++) | Subprocess sandbox |
-| 🔁 Real-time Task Board | WebSocket + @dnd-kit |
-| 📁 File Sharing | Django FileField + drag-and-drop |
-| 📞 Voice Call | WebRTC P2P |
-| 📹 Video Call | WebRTC P2P |
-| 🖥️ Screen Share | getDisplayMedia() |
-| 🌙 Futuristic Dark UI | Tailwind CSS + Framer Motion |
-
----
-
 ## 🔑 Environment Variables
 
 ### Backend (`.env`)
@@ -82,15 +62,6 @@ USER1_PASSWORD=your-password
 USER2_USERNAME=brother
 USER2_PASSWORD=his-password
 ```
----
-
-## ⌨️ Keyboard Shortcuts (Code Editor)
-
-| Shortcut | Action |
-|----------|--------|
-| `Ctrl+S` | Save session |
-| `Ctrl+Enter` | Run code |
-
 ---
 
 Built with ❤️ for developers — private, fast, beautiful.
